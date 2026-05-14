@@ -1130,52 +1130,6 @@ h1 em, h2 em, h3 em, h4 em { font-family: var(--serif); font-style: italic; }
   border-bottom: none;
   padding-bottom: 0;
 }
-.leadf { display: flex; flex-direction: column; gap: 14px; text-align: start; }
-.leadf__row {
-  display: flex; flex-direction: column; gap: 6px;
-  border-bottom: none;
-  padding: 0;
-}
-.leadf__row span {
-  font-size: 12px; font-weight: 700; color: rgba(17,17,17,.75);
-  letter-spacing: .04em; text-transform: none;
-}
-.leadf__row input {
-  background: var(--white); color: var(--black);
-  border: 1.5px solid rgba(17,17,17,.15);
-  border-radius: 8px;
-  padding: 12px 14px;
-  font-size: 16px; font-family: inherit; font-weight: 500;
-  outline: none; width: 100%;
-  transition: border-color .15s, box-shadow .15s;
-}
-.leadf__row input:focus {
-  border-color: var(--red);
-  box-shadow: 0 0 0 3px rgba(183,50,31,.18);
-}
-.leadf__row input::placeholder { color: rgba(17,17,17,.35); }
-.leadf__btn {
-  margin: 24px auto 0;
-  background: var(--red); color: var(--white);
-  padding: 16px 40px;
-  border: none;
-  border-radius: 8px;
-  box-shadow: 0 8px 20px rgba(183,50,31,.3);
-  font-family: var(--headline);
-  font-size: 15px; font-weight: 600;
-  letter-spacing: .04em;
-  display: block; width: 100%;
-  transition: transform .15s, box-shadow .15s, background .15s;
-}
-.leadf__btn:hover {
-  background: var(--red-deep);
-  transform: translateY(-2px);
-  box-shadow: 0 12px 26px rgba(183,50,31,.4);
-}
-.leadf__ok {
-  margin-top: 18px; color: #0b8a3e; font-weight: 700; font-size: 15px;
-}
-
 /* PRIMARY: Direct purchase block — the loud CTA */
 .buynow { text-align: center; }
 .buynow__title {
@@ -1233,45 +1187,53 @@ h1 em, h2 em, h3 em, h4 em { font-family: var(--serif); font-style: italic; }
 }
 .contact__divider span { padding: 0 12px; }
 
-/* SECONDARY: lead form, quieter than the purchase block */
-.contact__altsub {
-  margin: 0 0 16px;
-  color: rgba(17,17,17,.55);
-  font-size: 13px; line-height: 1.5;
-  text-align: center;
-}
-.leadf--alt .leadf__row input {
-  background: transparent;
-  border-color: rgba(17,17,17,.18);
-  font-size: 15px;
-  padding: 10px 12px;
-}
-.leadf__btn--alt {
-  background: transparent; color: var(--black);
-  border: 1.5px solid var(--black);
-  box-shadow: none;
-  padding: 13px 28px;
-  font-size: 14px; font-weight: 600;
-  margin-top: 18px;
-}
-.leadf__btn--alt:hover {
-  background: var(--black); color: var(--white);
-  box-shadow: 0 8px 18px rgba(17,17,17,.25);
-}
-.leadf__wa {
-  margin: 14px 0 0;
-  text-align: center;
-  font-size: 13px;
-  color: rgba(17,17,17,.55);
-}
-.leadf__wa a {
+/* SECONDARY: WhatsApp CTA — talk-first path */
+.wabox { text-align: center; }
+.wabox__title {
+  font-family: var(--headline);
+  font-size: clamp(20px, 2.8vw, 26px);
+  font-weight: 700;
   color: var(--black);
-  font-weight: 600;
-  border-bottom: 1px solid rgba(17,17,17,.25);
-  padding-bottom: 1px;
-  transition: border-color .2s ease;
+  margin: 0 0 6px;
+  line-height: 1.2;
 }
-.leadf__wa a:hover { border-bottom-color: var(--black); }
+.wabox__title em { font-style: italic; color: #25D366; }
+.wabox__sub {
+  margin: 0 0 18px;
+  color: rgba(17,17,17,.6);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.wabox__btn {
+  display: flex; align-items: center; justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 20px 28px;
+  background: #25D366; color: var(--white);
+  border: none;
+  border-radius: 10px;
+  font-family: var(--headline);
+  font-size: 17px; font-weight: 700;
+  letter-spacing: .04em;
+  text-decoration: none;
+  box-shadow: 0 12px 28px rgba(37,211,102,.4);
+  transition: transform .15s, box-shadow .15s, background .15s;
+}
+.wabox__btn:hover {
+  background: #1FB855;
+  transform: translateY(-2px);
+  box-shadow: 0 16px 34px rgba(37,211,102,.5);
+}
+.wabox__icon {
+  width: 22px; height: 22px;
+  flex: 0 0 auto;
+}
+.wabox__assure {
+  margin: 12px 0 0;
+  color: rgba(17,17,17,.5);
+  font-size: 12px; font-weight: 600;
+  letter-spacing: .04em;
+}
 
 /* ─── FOOTER ──────────────────────────────────────────────── */
 .foot {

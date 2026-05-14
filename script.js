@@ -130,8 +130,8 @@
       '.faq__item',
       '.contact__title',
       '.contact__sub',
-      '.leadf__row',
-      '.leadf__btn'
+      '.wabox__title',
+      '.wabox__btn'
     ];
     var elements = [];
     selectors.forEach(function(sel){
@@ -496,37 +496,6 @@
       } else {
         if (dy < 0) next(); else prev();
       }
-    });
-  }
-
-  // Lead form — handles submission via Formspree
-  var form = document.getElementById('lead-form');
-  var success = document.getElementById('lead-success');
-  var submit = document.getElementById('lead-submit');
-  if (form) {
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      if (!form.reportValidity()) return;
-      submit.disabled = true;
-      submit.textContent = 'שולח...';
-      fetch(form.action, {
-        method: 'POST',
-        body: new FormData(form),
-        headers: { 'Accept': 'application/json' }
-      }).then(function (res) {
-        if (res.ok) {
-          form.style.display = 'none';
-          success.hidden = false;
-        } else {
-          submit.disabled = false;
-          submit.textContent = 'שלחי לי פרטים';
-          alert('שגיאה בשליחה, נסי שוב');
-        }
-      }).catch(function () {
-        submit.disabled = false;
-        submit.textContent = 'שלחי לי פרטים';
-        alert('שגיאה בחיבור');
-      });
     });
   }
 
